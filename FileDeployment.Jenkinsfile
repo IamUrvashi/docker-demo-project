@@ -9,12 +9,6 @@ pipeline {
         )
 
         choice(
-            name: 'GIT_REPOSITORY',
-            choices: ['coffee-shop'],
-            description: 'Select the Git repository'
-        )
-
-        choice(
             name: 'TARGET_SERVER',
             choices: ['local-simulation'],
             description: 'Select the deployment target'
