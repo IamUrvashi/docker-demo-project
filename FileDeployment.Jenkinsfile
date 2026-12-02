@@ -57,10 +57,6 @@ pipeline {
                         error('JIRA ID is mandatory.')
                     }
 
-                    if (params.GIT_REPOSITORY != 'coffee-shop') {
-                        error('Unsupported Git repository selected.')
-                    }
-
                     if (params.TARGET_SERVER != 'local-simulation') {
                         error('Unsupported deployment target selected.')
                     }
