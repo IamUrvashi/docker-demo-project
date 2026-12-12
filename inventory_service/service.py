@@ -42,3 +42,4 @@ def use_ingredient():
 
     return jsonify({"available": available})
     # End-to-end deployment verification - 2026-11-27
+# Pipeline deployment test - second run
