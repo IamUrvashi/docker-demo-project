@@ -1,16 +1,15 @@
-#!/bin/sh
 
+#!/bin/sh
 set -eu
 
-SOURCE_ROOT="$WORKSPACE"
-DEPLOY_ROOT="/deployment/deployment-target"
-BACKUP_ROOT="/deployment/backups"
+SOURCE_ROOT="${SOURCE_ROOT:-${WORKSPACE:?WORKSPACE is required}}"
+DEPLOY_ROOT="${DEPLOY_ROOT:-/deployment/deployment-target}"
+BACKUP_ROOT="${BACKUP_ROOT:-/deployment/backups}"
 
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 
 while IFS= read -r FILE_PATH || [ -n "$FILE_PATH" ]; do
-
-        [ -z "$FILE_PATH" ] && continue
+    [ -z "$FILE_PATH" ] && continue
 
     case "$FILE_PATH" in
         /*|..|../*|*/../*|*/..|*\\*)
@@ -44,7 +43,6 @@ while IFS= read -r FILE_PATH || [ -n "$FILE_PATH" ]; do
     mkdir -p "$BACKUP_DIR"
 
     ORIGINAL_MODE=$(stat -c '%a' "$TARGET")
-
     BACKUP="$BACKUP_DIR/$(basename "$FILE_PATH").$TIMESTAMP.bak"
 
     if [ -e "$BACKUP" ]; then
@@ -58,12 +56,10 @@ while IFS= read -r FILE_PATH || [ -n "$FILE_PATH" ]; do
     echo "Original permissions: $ORIGINAL_MODE"
 
     cp "$SOURCE" "$TARGET"
-
     chmod "$ORIGINAL_MODE" "$TARGET"
 
     SOURCE_HASH=$(sha256sum "$SOURCE" | awk '{print $1}')
     TARGET_HASH=$(sha256sum "$TARGET" | awk '{print $1}')
-
     TARGET_MODE=$(stat -c '%a' "$TARGET")
 
     echo "Source SHA256: $SOURCE_HASH"
